@@ -155,7 +155,7 @@ function renderizarListaLotes(contenedor, lotes) {
   lotes.forEach((lote) => {
     const item = document.createElement('li');
     item.className = 'lote ' + COLOR_POR_ESTADO[lote.estadoSanitario];
-    item.textContent = lote.descripcionProducto + ' - ' + lote.cantidadCajas + ' cajas - ' +
+    item.textContent = lote.descripcionProducto + ' - ' + lote.cantidadCajas + ' caja(s) - ' +
       lote.pesoNetoAprovechableKg + ' kg netos - ' + TEXTO_POR_ESTADO[lote.estadoSanitario];
     lista.appendChild(item);
   });
