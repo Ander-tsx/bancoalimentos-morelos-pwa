@@ -1,0 +1,5 @@
+[
+  { "idRecolector": "REC-01", "nombreCompleto": "María Fernanda López Ruiz", "numeroUnidad": "U-07", "rutaAsignada": "Cuernavaca - Jiutepec", "turno": "matutino" },
+  { "idRecolector": "REC-02", "nombreCompleto": "José Luis Hernández Soto", "numeroUnidad": "U-12", "rutaAsignada": "Temixco - Xochitepec", "turno": "matutino" },
+  { "idRecolector": "REC-03", "nombreCompleto": "Ana Karen Morales Díaz", "numeroUnidad": "U-03", "rutaAsignada": "Cuautla - Yautepec", "turno": "vespertino" }
+]

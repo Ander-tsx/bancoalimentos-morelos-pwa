@@ -1,0 +1,7 @@
+[
+  { "idCategoria": "lacteos", "nombreCategoria": "Lácteos", "diasMinimosVigencia": 3, "requiereRefrigeracion": true },
+  { "idCategoria": "frutas_verduras", "nombreCategoria": "Frutas y verduras", "diasMinimosVigencia": 2, "requiereRefrigeracion": false },
+  { "idCategoria": "panaderia", "nombreCategoria": "Panadería", "diasMinimosVigencia": 1, "requiereRefrigeracion": false },
+  { "idCategoria": "abarrotes", "nombreCategoria": "Abarrotes", "diasMinimosVigencia": 30, "requiereRefrigeracion": false },
+  { "idCategoria": "carnicos", "nombreCategoria": "Cárnicos", "diasMinimosVigencia": 2, "requiereRefrigeracion": true }
+]

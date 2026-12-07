@@ -1,0 +1,52 @@
+[
+  {
+    "idSucursal": "SUC-001",
+    "nombreCadena": "Supermercado del Centro",
+    "sucursal": "Cuernavaca Centro",
+    "direccion": "Av. Morelos 120, Centro, Cuernavaca, Mor.",
+    "latitudAnden": 18.9242,
+    "longitudAnden": -99.2216,
+    "requiereCadenaFrio": true,
+    "activa": true
+  },
+  {
+    "idSucursal": "SUC-002",
+    "nombreCadena": "Supermercado del Centro",
+    "sucursal": "Jiutepec",
+    "direccion": "Blvd. Cuauhnáhuac 4500, Jiutepec, Mor.",
+    "latitudAnden": 18.8817,
+    "longitudAnden": -99.1772,
+    "requiereCadenaFrio": true,
+    "activa": true
+  },
+  {
+    "idSucursal": "SUC-003",
+    "nombreCadena": "Tiendas La Canasta",
+    "sucursal": "Temixco",
+    "direccion": "Av. Emiliano Zapata 300, Temixco, Mor.",
+    "latitudAnden": 18.8536,
+    "longitudAnden": -99.2275,
+    "requiereCadenaFrio": false,
+    "activa": true
+  },
+  {
+    "idSucursal": "SUC-004",
+    "nombreCadena": "Tiendas La Canasta",
+    "sucursal": "Cuautla",
+    "direccion": "Av. Reforma 850, Cuautla, Mor.",
+    "latitudAnden": 18.8128,
+    "longitudAnden": -98.9548,
+    "requiereCadenaFrio": true,
+    "activa": true
+  },
+  {
+    "idSucursal": "SUC-005",
+    "nombreCadena": "Mercado Fresco",
+    "sucursal": "Yautepec",
+    "direccion": "Calle Insurgentes 45, Yautepec, Mor.",
+    "latitudAnden": 18.8853,
+    "longitudAnden": -99.0675,
+    "requiereCadenaFrio": false,
+    "activa": false
+  }
+]
