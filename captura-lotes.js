@@ -138,3 +138,27 @@ function renderizarFormularioLote(contenedor, categorias, alGuardarLote) {
   contenedor.appendChild(formulario);
   actualizarVistaPrevia();
 }
+
+// Lista de los lotes ya capturados, con el color de su semáforo
+function renderizarListaLotes(contenedor, lotes) {
+  contenedor.innerHTML = '';
+
+  if (lotes.length === 0) {
+    const vacio = document.createElement('p');
+    vacio.textContent = 'Aún no hay lotes.';
+    contenedor.appendChild(vacio);
+    return;
+  }
+
+  const lista = document.createElement('ul');
+
+  lotes.forEach((lote) => {
+    const item = document.createElement('li');
+    item.className = 'lote ' + COLOR_POR_ESTADO[lote.estadoSanitario];
+    item.textContent = lote.descripcionProducto + ' - ' + lote.cantidadCajas + ' cajas - ' +
+      lote.pesoNetoAprovechableKg + ' kg netos - ' + TEXTO_POR_ESTADO[lote.estadoSanitario];
+    lista.appendChild(item);
+  });
+
+  contenedor.appendChild(lista);
+}
