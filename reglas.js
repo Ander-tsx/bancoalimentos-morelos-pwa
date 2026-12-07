@@ -131,3 +131,66 @@ function construirLote(datos, categoria) {
     errores: []
   };
 }
+
+// Totales de la donación. Un lote caducado no suma al peso aprovechable.
+function calcularTotales(lotes) {
+  const totales = { pesoBrutoKg: 0, pesoMermaKg: 0, pesoAprovechableKg: 0 };
+
+  lotes.forEach((lote) => {
+    totales.pesoBrutoKg += lote.pesoBrutoKg;
+    totales.pesoMermaKg += lote.pesoMermaKg;
+
+    if (lote.estadoSanitario !== 'merma_descarte') {
+      totales.pesoAprovechableKg += lote.pesoNetoAprovechableKg;
+    }
+  });
+
+  totales.pesoBrutoKg = Math.round(totales.pesoBrutoKg * 100) / 100;
+  totales.pesoMermaKg = Math.round(totales.pesoMermaKg * 100) / 100;
+  totales.pesoAprovechableKg = Math.round(totales.pesoAprovechableKg * 100) / 100;
+
+  return totales;
+}
+
+// RN-05: la foto es obligatoria con más de 15% de merma o con 0 kg donados
+const PORCENTAJE_MERMA_PARA_FOTO = 0.15;
+
+function requiereEvidenciaFoto(lotes) {
+  const totales = calcularTotales(lotes);
+
+  if (totales.pesoBrutoKg === 0) {
+    return true;
+  }
+
+  return totales.pesoMermaKg > totales.pesoBrutoKg * PORCENTAJE_MERMA_PARA_FOTO;
+}
+
+// RN-07: un manifiesto sincronizado ya no se puede modificar
+function puedeEditarse(manifiesto) {
+  return manifiesto.estatusSync !== 'sincronizado';
+}
+
+// Revisa todo antes de cerrar el manifiesto. Devuelve la lista de errores.
+function evaluarCierre(manifiesto) {
+  const errores = [];
+  const lotes = manifiesto.lotes || [];
+
+  if (!puedeEditarse(manifiesto)) {
+    errores.push('El manifiesto ya fue sincronizado y no se puede modificar.');
+    return errores;
+  }
+
+  if (manifiesto.validacionUbicacion === 'fuera_rango' && !manifiesto.observacionesRecoleccion) {
+    errores.push('Estás fuera del rango del andén: escribe una justificación.');
+  }
+
+  if (manifiesto.validacionUbicacion === 'manual_anden' && !manifiesto.folioAccesoProveedor) {
+    errores.push('Captura el folio de acceso de proveedores de la tienda.');
+  }
+
+  if (requiereEvidenciaFoto(lotes) && !manifiesto.evidenciaFotoBase64) {
+    errores.push('Falta la fotografía de evidencia.');
+  }
+
+  return errores;
+}
