@@ -87,4 +87,24 @@ _Pendiente._
 
 ## Reglas de negocio RN-01 a RN-07 (Integrante 4)
 
-_Pendiente._
+*Garcia Quiroz Gaspar Andres - Integrante 4 – Lógica de Negocio, Clasificador de Perecederos y Tablero de Acopio*
+
+Las reglas viven en `reglas.js` como funciones puras y síncronas: reciben datos y devuelven un resultado, sin tocar la pantalla ni IndexedDB. `captura-lotes.js` dibuja el formulario y la lista de lotes, y `tablero.js` el tablero de acopio.
+
+| Regla | Qué exige | Dónde |
+|---|---|---|
+| RN-01 | Andén validado con GPS: precisión de 50 m o mejor y distancia máxima de 150 m (Haversine). Sin GPS confiable se pide el folio de acceso (`manual_anden`); a más de 150 m, una justificación (`fuera_rango`). | `clasificarUbicacion`, `distanciaMetros` |
+| RN-02 | Semáforo de caducidad: 3 días o más = apto (verde), 0 a 2 días = consumo inmediato (naranja), vencido = merma o descarte (rojo). | `diasRestantes`, `evaluarCaducidad` |
+| RN-03 | Peso neto aprovechable = peso bruto − merma. La merma no puede ser negativa ni mayor al bruto. | `calcularPesoNeto`, `validarLote` |
+| RN-04 | Los lotes de categorías con refrigeración exigen confirmar la cadena de frío. | `validarLote` |
+| RN-05 | Foto de evidencia obligatoria si la merma pasa del 15 % del peso bruto o si se dona 0 kg. | `requiereEvidenciaFoto` |
+| RN-06 | La foto se comprime antes de guardarse (800 px, JPEG 0.7). | `camera-helper.js` (Integrante 3) |
+| RN-07 | Un manifiesto sincronizado no se modifica. La regla se consulta aquí y se hace cumplir al escribir en `db-helper.js`. | `puedeEditarse` |
+
+### Cierre del manifiesto
+
+`evaluarCierre(manifiesto)` devuelve la lista de errores que impiden cerrar: que el manifiesto no esté sincronizado, la justificación o el folio según la validación de ubicación, y la foto si la exige RN-05 (un manifiesto sin lotes cuenta como 0 kg y también la pide). Con la lista vacía, `app.js` lo pasa a `pendiente`.
+
+### Tablero de acopio
+
+`resumirPorCategoria(manifiestos, categorias)` suma el peso aprovechable por categoría. Ignora los borradores (`en_carga`) y los lotes de merma o descarte. `repartirEnDespensas(resumen, n)` reparte esos kilos entre `n` despensas y `renderizarTablero` los dibuja.
