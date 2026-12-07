@@ -1,7 +1,7 @@
 // Garcia Quiroz Gaspar Andres - Integrante 4 – Lógica de Negocio, Clasificador de Perecederos y Tablero de Acopio
 
-// Suma por categoría lo aprovechable de todos los manifiestos recolectados.
-// Los lotes en merma_descarte no cuentan.
+// Suma por categoría lo aprovechable de los manifiestos cerrados.
+// Los borradores (en_carga) y los lotes en merma_descarte no cuentan.
 function resumirPorCategoria(manifiestos, categorias) {
   const resumen = categorias.map((categoria) => {
     return {
@@ -14,6 +14,10 @@ function resumirPorCategoria(manifiestos, categorias) {
   });
 
   manifiestos.forEach((manifiesto) => {
+    if (manifiesto.estatusSync === 'en_carga') {
+      return;
+    }
+
     (manifiesto.lotes || []).forEach((lote) => {
       if (lote.estadoSanitario === 'merma_descarte') {
         return;
