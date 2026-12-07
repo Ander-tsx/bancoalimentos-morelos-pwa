@@ -40,7 +40,46 @@ Si se abre una página que no está en caché y no hay red, se responde con `ind
 
 ## Object stores y estados del manifiesto (Integrante 2)
 
-_Pendiente._
+*Cesar Emilio - Integrante 2 – Motor de persistencia: IndexedDB y patrón Outbox multi-store*
+
+La persistencia vive en `db-helper.js`, que se carga en la página y en el Service Worker (`importScripts`), por eso no usa `window` ni `document`. El flujo de la recolección está en `app.js`.
+
+### Base de datos
+Base `bancoalimentos-db`, versión 1. Los stores se crean en `onupgradeneeded`, que solo corre cuando la base no existe o cuando sube la versión.
+
+| Store | keyPath | Contenido |
+|---|---|---|
+| `cadenas_tiendas` | `idSucursal` | Catálogo de sucursales (copia para trabajar sin red) |
+| `categorias_alimento` | `idCategoria` | Catálogo de categorías |
+| `outbox_donaciones` | `folioDonacion` | Manifiestos: borradores, pendientes y sincronizados (patrón Outbox) |
+| `bitacora_acopio` | `id` (autoIncrement) | `{ fecha, evento, folioDonacion, detalle }` |
+
+### Estados del manifiesto (`estatusSync`)
+
+| Estado | Significa | Se puede |
+|---|---|---|
+| `en_carga` | Borrador: el recolector sigue en la sucursal | Editar y eliminar |
+| `pendiente` | Cerrado y firmado, esperando red para enviarse | Solo cambiar a `sincronizado` |
+| `sincronizado` | Ya llegó a la API | Nada (RN-07, inmutable) |
+
+`en_carga` → (Cerrar y Firmar) → `pendiente` → (sync o respaldo online) → `sincronizado`
+
+### Transacciones
+- **Lecturas** (`readonly`): se resuelven con `req.onsuccess`, que ya trae el resultado. Varias lecturas pueden correr a la vez.
+- **Escrituras** (`readwrite`): se resuelven con `tx.oncomplete`, cuando todo quedó guardado. Si una operación falla, la transacción se aborta y no se guarda nada.
+- **Un manifiesto, una transacción:** el manifiesto se guarda completo, con todos sus lotes, en un solo `put`. Nunca queda un manifiesto a medias.
+- **Catálogos:** todos los `put` de un catálogo van en una sola transacción.
+- **Inmutabilidad (RN-07):** `guardarManifiesto` y `actualizarEstatusManifiesto` leen el registro y lo escriben dentro de la misma transacción `readwrite`. Si ya está `sincronizado`, se llama `tx.abort()` y la Promesa se rechaza. `eliminarManifiesto` solo borra borradores (`en_carga`).
+
+### Funciones (todas devuelven Promesa)
+`abrirDB()`, `guardarManifiesto(manifiesto)`, `obtenerManifiesto(folio)`, `obtenerTodosLosManifiestos()`, `actualizarEstatusManifiesto(folio, nuevoEstatus)`, `eliminarManifiesto(folio)`, `guardarCatalogo(store, items)`, `obtenerCatalogo(store)`, `registrarBitacora(evento, folio, detalle)`.
+
+### Flujo en `app.js`
+1. Carga los catálogos de la red (o de la caché del SW) y los guarda en IndexedDB; sin red usa la copia de IndexedDB.
+2. Recolector y sucursal → borrador `en_carga`. Cada cambio (ubicación, lote, foto) vuelve a guardar el borrador; si se cierra la app, al abrirla se retoma.
+3. Ubicación con pre-permiso; si falla el GPS, `coordenadasAnden = null` y se pide el folio de acceso (Plan B).
+4. Al cerrar: `evaluarCierre()` → `pendiente` + `timestampCierre` → `guardarManifiesto` → bitácora → `solicitarSincronizacion()`.
+5. El historial y el tablero se vuelven a pintar cuando llega el aviso `OUTBOX_SINCRONIZADO`.
 
 ## Sincronización y hardware (Integrante 3)
 
