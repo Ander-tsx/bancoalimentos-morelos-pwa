@@ -83,7 +83,26 @@ Base `bancoalimentos-db`, versión 1. Los stores se crean en `onupgradeneeded`, 
 
 ## Sincronización y hardware (Integrante 3)
 
-_Pendiente._
+*Teja Carvajal Erick Humberto - Integrante 3 – Sincronización en Segundo Plano y Hardware*
+
+### Background Sync (`sw-sync.js`, `sync-client.js`)
+- Al cerrar y firmar un manifiesto queda en `outbox_donaciones` con `estatusSync: 'pendiente'` y la página llama a `solicitarSincronizacion()`.
+- **Con `SyncManager`** (Chrome/Android): se registra la etiqueta `sync-donaciones`. El navegador, no el Service Worker, detecta cuándo vuelve la red y dispara el evento `sync`, incluso con la app cerrada.
+- El SW lee los manifiestos `pendiente`, hace `POST` a `https://jsonplaceholder.typicode.com/posts` con `Promise.all`, marca cada uno como `sincronizado`, escribe en `bitacora_acopio` y avisa a las pestañas con `postMessage({ tipo: 'OUTBOX_SINCRONIZADO', timestamp })`.
+- Si algo falla, el error se relanza dentro de `event.waitUntil()` para que el navegador reintente más tarde.
+- **Sin `SyncManager`** (Safari/iOS, Firefox): respaldo desde la página con el evento `online` y al abrir la app si ya hay red. El respaldo no se activa cuando existe `SyncManager`, y la bandera `sincronizando` evita envíos duplicados.
+
+### Geolocalización (`geo-helper.js`)
+- `getCurrentPosition` con alta precisión, 15 s de espera y `maximumAge: 0`.
+- Devuelve `{ lat, lng, precisionMetros }`. Si hay denegación, timeout o posición no disponible, rechaza con un `Error` y la app pasa al Plan B manual (RN-01).
+
+### Cámara (`camera-helper.js`)
+- Cámara trasera con `<video autoplay playsinline muted>` (requisito de iOS).
+- La foto se dibuja en un `<canvas>` que no se agrega a la página, a un máximo de 800 px de ancho, y se exporta con `toDataURL('image/jpeg', 0.7)` (RN-06).
+- `track.stop()` apaga la cámara en cuanto se captura o se cancela.
+
+### Permisos éticos
+- No se pide ningún permiso al cargar la app. Antes de usar el GPS o la cámara se muestra una tarjeta de pre-permiso que explica para qué se usa; el diálogo del navegador solo aparece si el usuario acepta.
 
 ## Reglas de negocio RN-01 a RN-07 (Integrante 4)
 
