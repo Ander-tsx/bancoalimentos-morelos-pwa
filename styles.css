@@ -1,0 +1,272 @@
+/* Jiménez Ureña Ángel Sebastián - Integrante 1 – Arquitectura base, Cache API e instalabilidad */
+
+/* Mobile-first: estos estilos son para celular; la media query del final agranda en pantallas anchas */
+:root {
+  --fondo: #ffffff;
+  --texto: #111111;
+  --primario: #0b5d1e;
+  --primario-texto: #ffffff;
+  --borde: #111111;
+  --verde: #0b5d1e;
+  --naranja: #8a4b00;
+  --rojo: #a4161a;
+  --foco: #1a4fd6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+main {
+  padding: 1rem;
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+
+h1 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-top: 0;
+}
+
+/* Encabezado y estado de la red */
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  padding-top: calc(0.75rem + env(safe-area-inset-top));
+  background: var(--primario);
+  color: var(--primario-texto);
+}
+
+.badge-red {
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--primario-texto);
+  border-radius: 999px;
+  font-weight: bold;
+}
+
+/* Banner de instalación (install.js) */
+.banner-instalacion {
+  margin: 1rem;
+  padding: 1rem;
+  border: 3px solid var(--primario);
+  border-radius: 8px;
+}
+
+.banner-instalacion p {
+  margin-top: 0;
+}
+
+/* Vistas y zonas */
+.vista {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 2px solid var(--borde);
+  border-radius: 8px;
+}
+
+.zona {
+  margin-bottom: 1rem;
+}
+
+/* Botones y campos: mínimo 48 px de alto para tocar con el dedo */
+button {
+  min-height: 48px;
+  padding: 0.5rem 1rem;
+  margin: 0.25rem 0.5rem 0.25rem 0;
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--primario-texto);
+  background: var(--primario);
+  border: 2px solid var(--borde);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.boton-principal {
+  width: 100%;
+  margin-right: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  font-size: 1rem; /* 16 px o más: iOS no hace zoom al enfocar */
+  color: var(--texto);
+  background: var(--fondo);
+  border: 2px solid var(--borde);
+  border-radius: 6px;
+}
+
+input[type="checkbox"] {
+  display: inline-block;
+  width: 1.5rem;
+  min-height: 1.5rem;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+/* Foco visible para quien navega con teclado */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+/* Semáforo sanitario y lista de lotes (captura-lotes.js) */
+.semaforo,
+.lote {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 8px solid var(--borde);
+  font-weight: bold;
+}
+
+.verde {
+  border-left-color: var(--verde);
+  color: var(--verde);
+}
+
+.naranja {
+  border-left-color: var(--naranja);
+  color: var(--naranja);
+}
+
+.rojo {
+  border-left-color: var(--rojo);
+  color: var(--rojo);
+}
+
+ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+.errores p {
+  margin: 0.25rem 0;
+  font-weight: bold;
+  color: var(--rojo);
+}
+
+/* Tablero de acopio (tablero.js): se desplaza de lado si no cabe */
+#zona-tablero {
+  overflow-x: auto;
+}
+
+.tabla-tablero {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-tablero th,
+.tabla-tablero td {
+  padding: 0.5rem;
+  border: 1px solid var(--borde);
+  text-align: left;
+}
+
+.tabla-tablero th {
+  color: var(--primario-texto);
+  background: var(--primario);
+}
+
+/* Tarjeta de pre-permiso de GPS y cámara (geo-helper.js y camera-helper.js) */
+.tarjeta-permiso {
+  margin: 1rem 0;
+  padding: 1rem;
+  color: var(--texto);
+  background: #fff8d6;
+  border: 3px solid var(--borde);
+  border-radius: 8px;
+}
+
+.tarjeta-permiso h3 {
+  margin-top: 0;
+}
+
+.tarjeta-permiso button {
+  width: 100%;
+  margin-right: 0;
+}
+
+.tarjeta-permiso button:last-child {
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+/* Vista de la cámara (camera-helper.js): el video nunca se sale de la pantalla */
+.vista-camara {
+  margin: 1rem 0;
+  padding: 0.5rem;
+  background: #000000;
+  border: 3px solid var(--borde);
+  border-radius: 8px;
+}
+
+.vista-camara video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  margin-bottom: 0.5rem;
+}
+
+.vista-camara button {
+  width: 100%;
+  margin-right: 0;
+  border-color: var(--primario-texto);
+}
+
+/* Pantallas anchas (tablet y computadora) */
+@media (min-width: 768px) {
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .boton-principal,
+  .tarjeta-permiso button,
+  .vista-camara button {
+    width: auto;
+  }
+
+  .vista-camara {
+    max-width: 640px;
+  }
+}

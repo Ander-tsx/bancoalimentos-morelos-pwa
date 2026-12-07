@@ -1,0 +1,58 @@
+<!-- Jiménez Ureña Ángel Sebastián - Integrante 1 – Arquitectura base, Cache API e instalabilidad -->
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b5d1e">
+  <meta name="description" content="Recolección de donaciones del Banco de Alimentos de Morelos, también sin conexión.">
+
+  <!-- iOS no lee los íconos del manifest: usa estas etiquetas -->
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BancoAlimentos">
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>BancoAlimentos Morelos</title>
+</head>
+<body>
+  <header class="encabezado">
+    <h1>BancoAlimentos Morelos</h1>
+    <span id="badge-red" class="badge-red">Revisando conexión…</span>
+  </header>
+
+  <!-- install.js pone aquí el botón de instalar o las instrucciones de iOS -->
+  <div id="banner-instalacion" class="banner-instalacion" hidden></div>
+
+  <main>
+    <section id="vista-inicio" class="vista">
+      <h2>Inicio de recolección</h2>
+    </section>
+
+    <section id="vista-recoleccion" class="vista">
+      <h2>Recolección en sucursal</h2>
+      <div id="zona-ubicacion" class="zona"></div>
+      <div id="zona-lotes" class="zona"></div>
+      <div id="zona-foto" class="zona"></div>
+      <button id="boton-cerrar-manifiesto" class="boton-principal" type="button">Cerrar y Firmar Manifiesto</button>
+    </section>
+
+    <section id="vista-historial" class="vista">
+      <h2>Historial y tablero de acopio</h2>
+      <div id="zona-tablero" class="zona"></div>
+    </section>
+  </main>
+
+  <script src="./db-helper.js"></script>
+  <script src="./geo-helper.js"></script>
+  <script src="./camera-helper.js"></script>
+  <script src="./reglas.js"></script>
+  <script src="./tablero.js"></script>
+  <script src="./captura-lotes.js"></script>
+  <script src="./sync-client.js"></script>
+  <script src="./install.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
