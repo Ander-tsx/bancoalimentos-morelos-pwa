@@ -70,6 +70,42 @@ function validarLote(lote, categoria) {
   return errores;
 }
 
+// RN-01: validación de presencia en el andén
+const PRECISION_MAXIMA_METROS = 50;
+const DISTANCIA_MAXIMA_METROS = 150;
+const RADIO_TIERRA_METROS = 6371000;
+
+function aRadianes(grados) {
+  return grados * Math.PI / 180;
+}
+
+// Fórmula de Haversine entre dos puntos { lat, lng }
+function distanciaMetros(a, b) {
+  const dLat = aRadianes(b.lat - a.lat);
+  const dLng = aRadianes(b.lng - a.lng);
+
+  const h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(aRadianes(a.lat)) * Math.cos(aRadianes(b.lat)) *
+    Math.sin(dLng / 2) * Math.sin(dLng / 2);
+
+  return 2 * RADIO_TIERRA_METROS * Math.asin(Math.sqrt(h));
+}
+
+// coordenadas: { lat, lng, precisionMetros } o null si el GPS falló
+function clasificarUbicacion(coordenadas, sucursal) {
+  if (!coordenadas || coordenadas.precisionMetros > PRECISION_MAXIMA_METROS) {
+    return 'manual_anden';
+  }
+
+  const anden = { lat: sucursal.latitudAnden, lng: sucursal.longitudAnden };
+
+  if (distanciaMetros(coordenadas, anden) > DISTANCIA_MAXIMA_METROS) {
+    return 'fuera_rango';
+  }
+
+  return 'en_anden';
+}
+
 // Arma el lote final con peso neto y estado sanitario ya calculados
 function construirLote(datos, categoria) {
   const errores = validarLote(datos, categoria);
